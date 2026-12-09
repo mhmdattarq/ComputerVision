@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ComputerVision</title>
+    <meta
+      name="description"
+      content="Computer Vision interaktif berbasis web browser"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- MediaPipe JS Vision Modules (Ringan & Stabil untuk Laptop dan HP) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">CV</div>
+        <div>
+          <h1 class="brand-title">ComputerVision</h1>
+        </div>
+      </div>
+
+      <div class="nav-status">
+        <div class="status-badge" id="status-cv">
+          <span id="status-text">Memuat Library Vision...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+      <!-- Sidebar Controls -->
+      <aside class="sidebar">
+        <!-- Active Engine Info -->
+        <section class="card">
+          <h2 class="card-title">Engine Vision</h2>
+          <div class="module-grid">
+            <button class="module-btn active" data-module="mediapipe">
+              <div>
+                <strong>MediaPipe Hands Engine</strong>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Metrics Card -->
+        <section class="card">
+          <h2 class="card-title">Performa Engine</h2>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-val" id="metric-fps">0</div>
+              <div class="metric-lbl">FPS Realtime</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val" id="metric-latency">0ms</div>
+              <div class="metric-lbl">Latency</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-val" id="metric-detections">0</div>
+              <div class="metric-lbl">Deteksi</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Workspace Stage -->
+      <section class="workspace">
+        <!-- Viewport Header Toolbar -->
+        <div class="viewport-header">
+          <div style="font-weight: 600; color: var(--text-primary)">
+            ComputerVision
+          </div>
+
+          <div class="action-bar">
+            <button class="btn btn-primary" id="btn-toggle-cam">
+              Start Webcam
+            </button>
+            <button
+              class="btn btn-secondary"
+              id="btn-toggle-mirror"
+              aria-pressed="true"
+              title="Flip horizontal kamera"
+            >
+              Mirror: ON
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden Video Element for Webcam Capture (kept decoded for laptop & mobile) -->
+        <video
+          id="webcam-video"
+          autoplay
+          playsinline
+          muted
+          style="
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+          "
+        ></video>
+
+        <!-- Stage Full Output Viewport -->
+        <div class="stage-container">
+          <!-- Output Canvas Viewport -->
+          <div class="viewport-box">
+            <div class="viewport-badge" id="output-badge">OUTPUT CAMERA</div>
+            <canvas id="output-canvas" class="stage-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Made By <span>@mhmdattarq</span>
+    </footer>
+
+    <script type="module" src="./main.js?v=2"></script>
+  </body>
+</html>
