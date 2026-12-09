@@ -61,14 +61,16 @@ class App {
       const mpLoaded = typeof window.Hands !== 'undefined';
 
       if (mpLoaded) {
-        this.statusText.textContent = 'Engine Vision SIAP';
-        this.statusDot.classList.remove('loading');
-        this.statusDot.style.backgroundColor = '#10b981';
-        this.statusDot.style.boxShadow = '0 0 8px rgba(16, 185, 129, 0.5)';
+        if (this.statusText) this.statusText.textContent = 'Engine Vision SIAP';
+        if (this.statusDot) {
+          this.statusDot.classList.remove('loading');
+          this.statusDot.style.backgroundColor = '#10b981';
+          this.statusDot.style.boxShadow = '0 0 8px rgba(16, 185, 129, 0.5)';
+        }
         clearInterval(interval);
       } else if (checkCount > 20) {
-        this.statusText.textContent = 'Gagal Memuat Engine (Cek Internet)';
-        this.statusDot.classList.remove('loading');
+        if (this.statusText) this.statusText.textContent = 'Gagal Memuat Engine (Cek Internet)';
+        if (this.statusDot) this.statusDot.classList.remove('loading');
         clearInterval(interval);
       }
     }, 300);
